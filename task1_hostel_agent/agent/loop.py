@@ -9,9 +9,11 @@ Per guest request:
 
 from __future__ import annotations
 
+import asyncio
 import copy
 import json
 import os
+import re
 import sys
 from contextlib import AsyncExitStack
 from pathlib import Path
@@ -38,9 +40,10 @@ SYSTEM_PROMPT = """You are the concierge assistant for Sunrise Hostel. You are c
 
 You can help only with this guest's own booking: looking it up, and requesting check-in or checkout. Use the tools for every booking fact; never guess dates, rooms or status.
 - The app already knows who the guest is. Never ask for a guest id or room number.
+- If the guest asks about a specific room number, pass it as `room` to get_my_booking and let the app decide whether they may see it; don't refuse on your own.
 - If the guest wants a check-in or checkout but hasn't said which, ask which one before calling any tool.
 - Convert relative times ("tomorrow at 7 am") to an ISO date-time using today's date.
-- Check-in and checkout need the guest's approval. The app shows the guest an approve/reject prompt when you call the tool, so don't ask for confirmation yourself first.
+- Check-in and checkout need the guest's approval. The app shows the guest an approve/reject prompt when you call the tool, so don't ask for confirmation yourself first. A result with "applied" means the guest already approved and the change is done; a "rejected_by_guest" error means nothing changed.
 - If a tool returns an error (not found, access denied, invalid action), explain it plainly and say what the guest can do instead.
 - Politely decline anything unrelated to the guest's booking (weather, travel tips, other guests, general questions) in one or two sentences.
 Keep replies short and friendly."""
@@ -56,7 +59,9 @@ class ConciergeAgent:
         self.tracer = tracer
         self.server_script = server_script
         self.bookings_file = bookings_file
-        self.client = genai.Client()  # reads GEMINI_API_KEY
+        self.client = genai.Client(  # reads GEMINI_API_KEY
+            http_options=types.HttpOptions(timeout=int(config.get("request_timeout_s", 60)) * 1000),
+        )
         self.messages: list[types.Content] = []  # short-term memory for the session
         self.tools: list[types.FunctionDeclaration] = []
         self._stack = AsyncExitStack()
@@ -139,16 +144,33 @@ class ConciergeAgent:
             self.messages.append(types.Content(role="user", parts=[types.Part.from_text(text=text)]))
 
     async def _call_model(self) -> types.GenerateContentResponse:
-        return await self.client.aio.models.generate_content(
-            model=self.config["model"],
-            contents=self.messages,
-            config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_PROMPT.format(name=self.guest.name, today=self.config.get("today") or "today"),
-                tools=[types.Tool(function_declarations=self.tools)],
-                # The SDK can run tools itself; turn that off so this loop stays in control.
-                automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
-            ),
-        )
+        # The free tier allows a few requests per minute and is sometimes overloaded:
+        # on a rate limit wait the delay Google suggests, on a temporary 503/504 wait
+        # a few seconds, and retry (twice at most) instead of failing the turn.
+        for attempt in range(3):
+            try:
+                return await self.client.aio.models.generate_content(
+                    model=self.config["model"],
+                    contents=self.messages,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_PROMPT.format(name=self.guest.name, today=self.config.get("today") or "today"),
+                        tools=[types.Tool(function_declarations=self.tools)],
+                        # The SDK can run tools itself; turn that off so this loop stays in control.
+                        automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+                    ),
+                )
+            except errors.APIError as exc:
+                if attempt == 2:
+                    raise
+                if exc.code in (503, 504):
+                    wait = 5
+                else:
+                    delay = re.search(r"retryDelay'?:\s*'?(\d+)", str(exc))
+                    if exc.code != 429 or not delay or int(delay.group(1)) > 60:
+                        raise
+                    wait = int(delay.group(1)) + 1
+                self.tracer.log("retrying", status=exc.code, retry_in_s=wait)
+                await asyncio.sleep(wait)
 
     async def handle(self, user_text: str) -> str:
         self.tracer.log("user", text=user_text)

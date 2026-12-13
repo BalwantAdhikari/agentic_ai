@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .env
 task1_hostel_agent/data/runtime/
+task1_hostel_agent/demo/

@@ -1,8 +1,10 @@
 # Sunrise Hostel concierge agent configuration
 
-# Gemini model (free tier via Google AI Studio). "gemini-flash-latest" always
-# points at the current Flash model; pin a specific version for stable demos.
-model: gemini-flash-latest
+# Gemini model (free tier via Google AI Studio: ~5 requests/min and ~20/day per model;
+# quotas are per model, so switch model if one is used up). Pinned for stable demos;
+# "gemini-flash-latest" also works but was timing out (504) under load.
+model: gemini-flash-lite-latest
+request_timeout_s: 60   # give up on a slow model call instead of hanging
 
 # Maximum tool-calling iterations per guest request. When reached, the loop
 # stops and the guest gets a clear message instead of an endless loop.

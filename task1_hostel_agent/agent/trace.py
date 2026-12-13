@@ -20,4 +20,9 @@ class Tracer:
         with self.path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(record, default=str) + "\n")
         if self.echo:
-            print(f"{DIM}  [trace] {event}: {json.dumps(data, default=str)}{RESET}")
+            line = json.dumps(data, default=str)
+            if len(line) > self.ECHO_WIDTH:  # the file keeps the full record
+                line = line[: self.ECHO_WIDTH] + " ..."
+            print(f"{DIM}  [trace] {event}: {line}{RESET}")
+
+    ECHO_WIDTH = 200

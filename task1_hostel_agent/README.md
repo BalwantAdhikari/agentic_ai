@@ -82,3 +82,7 @@ uv run python -m agent.cli --room 305 --reset --max-steps 1    # demo the step l
 | Context from the app (extra credit) | `GuestContext.tool_fields`, `_to_model_tool`, `_run_tool` |
 
 See [DESIGN.md](DESIGN.md) for the reasoning.
+
+## Free-tier limits
+
+The free Gemini tier allows about 5 requests per minute and 20 per day **per model**. The agent waits and retries on short rate limits and temporary overloads (429/503/504), and every call has a 60-second timeout, so it never hangs. If a model's daily quota runs out, change `model` in `config.yaml`: `gemini-flash-lite-latest`, `gemini-3-flash-preview` and `gemini-3.5-flash` all work.

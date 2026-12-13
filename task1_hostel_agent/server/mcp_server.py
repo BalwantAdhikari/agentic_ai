@@ -130,7 +130,7 @@ def change_booking_status(
         booking["status"] = new_status
         booking["requested_time"] = requested_time
         _save(data)
-        return {"ok": True, "applied": proposal, "booking": _public(booking)}
+        return {"ok": True, "message": f"Approved by the guest and done: {action} recorded.", "applied": proposal, "booking": _public(booking)}
     except Exception as exc:
         return _error("internal_error", f"Could not update the booking: {exc}")
 
