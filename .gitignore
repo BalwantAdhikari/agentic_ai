@@ -3,4 +3,8 @@ __pycache__/
 *.pyc
 .env
 task1_hostel_agent/data/runtime/
-task1_hostel_agent/demo/
+# demo folders: only the final videos are committed
+task1_hostel_agent/demo/*
+!task1_hostel_agent/demo/task1_demo.mp4
+task2_incident_agent/demo/*
+!task2_incident_agent/demo/.gitkeep
