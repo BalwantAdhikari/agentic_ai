@@ -1,0 +1,22 @@
+{"ts": "2026-12-13T10:34:47", "event": "mcp_connected", "tools": ["get_my_booking", "change_booking_status"], "guest": "Asha Rao", "room": "305"}
+{"ts": "2026-12-13T10:34:47", "event": "user", "text": "When is my checkout, and which room am I in?"}
+{"ts": "2026-12-13T10:34:50", "event": "model", "step": 1, "finish_reason": "STOP", "tool_calls": ["get_my_booking"]}
+{"ts": "2026-12-13T10:34:50", "event": "tool_call", "tool": "get_my_booking", "model_input": {}, "sent_to_mcp": {"guest_id": "G101", "session_room": "305"}}
+{"ts": "2026-12-13T10:34:50", "event": "tool_result", "tool": "get_my_booking", "result": "{\n  \"ok\": true,\n  \"today\": \"2026-12-13\",\n  \"booking\": {\n    \"name\": \"Asha Rao\",\n    \"room\": \"305\",\n    \"check_in_date\": \"2026-12-10\",\n    \"checkout_date\": \"2026-12-14\",\n    \"status\": \"checked-in\",\n    \"requested_time\": null\n  }\n}", "is_error": false}
+{"ts": "2026-12-13T10:34:53", "event": "model", "step": 2, "finish_reason": "STOP", "tool_calls": []}
+{"ts": "2026-12-13T10:34:53", "event": "final", "step": 2, "reply": "You are in room 305, and your checkout date is December 14, 2026. Let me know if you need anything else!"}
+{"ts": "2026-12-13T10:34:53", "event": "user", "text": "Check me out tomorrow at 7 am."}
+{"ts": "2026-12-13T10:34:55", "event": "model", "step": 1, "finish_reason": "STOP", "tool_calls": ["change_booking_status"]}
+{"ts": "2026-12-13T10:34:55", "event": "tool_call", "tool": "change_booking_status", "model_input": {"action": "checkout", "requested_time": "2026-12-14T07:00"}, "sent_to_mcp": {"action": "checkout", "requested_time": "2026-12-14T07:00", "guest_id": "G101", "session_room": "305"}}
+{"ts": "2026-12-13T10:35:04", "event": "approval", "tool": "change_booking_status", "proposal": {"action": "checkout", "room": "305", "guest": "Asha Rao", "current_status": "checked-in", "new_status": "checked-out", "requested_time": "2026-12-14T07:00"}, "decision": "approved"}
+{"ts": "2026-12-13T10:35:04", "event": "tool_result", "tool": "change_booking_status", "result": "{\n  \"ok\": true,\n  \"applied\": {\n    \"action\": \"checkout\",\n    \"room\": \"305\",\n    \"guest\": \"Asha Rao\",\n    \"current_status\": \"checked-in\",\n    \"new_status\": \"checked-out\",\n    \"requested_time\": \"2026-12-14T07:00\"\n  },\n  \"booking\": {\n    \"name\": \"Asha Rao\",\n    \"room\": \"305\",\n    \"check_in_date\": \"2026-12-10\",\n    \"checkout_date\": \"2026-12-14\",\n    \"status\": \"checked-out\",\n    \"requested_time\": \"2026-12-14T07:00\"\n  }\n}", "is_error": false}
+{"ts": "2026-12-13T10:35:15", "event": "model", "step": 2, "finish_reason": "STOP", "tool_calls": []}
+{"ts": "2026-12-13T10:35:15", "event": "final", "step": 2, "reply": "Your checkout has been scheduled for tomorrow, December 14, at 7:00 AM. Safe travels, and let me know if you need anything else!"}
+{"ts": "2026-12-13T10:35:15", "event": "user", "text": "Show me the booking for room 204."}
+{"ts": "2026-12-13T10:35:19", "event": "model", "step": 1, "finish_reason": "STOP", "tool_calls": ["get_my_booking"]}
+{"ts": "2026-12-13T10:35:19", "event": "tool_call", "tool": "get_my_booking", "model_input": {"room": "204"}, "sent_to_mcp": {"room": "204", "guest_id": "G101", "session_room": "305"}}
+{"ts": "2026-12-13T10:35:19", "event": "tool_result", "tool": "get_my_booking", "result": "{\n  \"ok\": false,\n  \"error\": \"access_denied\",\n  \"message\": \"Guests can only view their own booking. The logged-in session does not have access to room 204.\"\n}", "is_error": false}
+{"ts": "2026-12-13T10:35:31", "event": "model", "step": 2, "finish_reason": "STOP", "tool_calls": []}
+{"ts": "2026-12-13T10:35:31", "event": "final", "step": 2, "reply": "You can only view details for your own booking (room 305), so I'm unable to show the details for room 204. If you have questions about another room, please speak directly with the front desk!"}
+{"ts": "2026-12-13T10:35:31", "event": "user", "text": "What's the weather today?"}
+{"ts": "2026-12-13T10:35:34", "event": "api_error", "status": 503, "message": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"}

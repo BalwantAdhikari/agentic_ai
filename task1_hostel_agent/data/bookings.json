@@ -1,0 +1,50 @@
+{
+  "hostel": "Sunrise Hostel",
+  "bookings": [
+    {
+      "guest_id": "G101",
+      "name": "Asha Rao",
+      "room": "305",
+      "check_in_date": "2026-12-10",
+      "checkout_date": "2026-12-14",
+      "status": "checked-in",
+      "requested_time": null
+    },
+    {
+      "guest_id": "G102",
+      "name": "Ravi Kumar",
+      "room": "204",
+      "check_in_date": "2026-12-12",
+      "checkout_date": "2026-12-16",
+      "status": "checked-in",
+      "requested_time": null
+    },
+    {
+      "guest_id": "G103",
+      "name": "Meera Iyer",
+      "room": "110",
+      "check_in_date": "2026-12-01",
+      "checkout_date": "2026-12-05",
+      "status": "checked-out",
+      "requested_time": null
+    },
+    {
+      "guest_id": "G104",
+      "name": "Daniel Brooks",
+      "room": "412",
+      "check_in_date": "2026-12-15",
+      "checkout_date": "2026-12-18",
+      "status": "booked",
+      "requested_time": null
+    },
+    {
+      "guest_id": "G105",
+      "name": "Sofia Martins",
+      "room": "208",
+      "check_in_date": "2026-12-13",
+      "checkout_date": "2026-12-17",
+      "status": "booked",
+      "requested_time": null
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{"ts": "2026-12-13T10:31:54", "event": "mcp_connected", "tools": ["get_my_booking", "change_booking_status"], "guest": "Asha Rao", "room": "305"}
+{"ts": "2026-12-13T10:31:54", "event": "user", "text": "When is my checkout, and which room am I in?"}
+{"ts": "2026-12-13T10:32:08", "event": "model", "step": 1, "finish_reason": "STOP", "tool_calls": ["get_my_booking"]}
+{"ts": "2026-12-13T10:32:08", "event": "tool_call", "tool": "get_my_booking", "model_input": {}, "sent_to_mcp": {"guest_id": "G101", "session_room": "305"}}
+{"ts": "2026-12-13T10:32:08", "event": "tool_result", "tool": "get_my_booking", "result": "{\n  \"ok\": true,\n  \"today\": \"2026-12-13\",\n  \"booking\": {\n    \"name\": \"Asha Rao\",\n    \"room\": \"305\",\n    \"check_in_date\": \"2026-12-10\",\n    \"checkout_date\": \"2026-12-14\",\n    \"status\": \"checked-in\",\n    \"requested_time\": null\n  }\n}", "is_error": false}
+{"ts": "2026-12-13T10:32:41", "event": "model", "step": 2, "finish_reason": "STOP", "tool_calls": []}
+{"ts": "2026-12-13T10:32:41", "event": "final", "step": 2, "reply": "You are in Room 305, and your scheduled checkout date is tomorrow, December 14, 2026. Let me know if you need help requesting a checkout!"}
+{"ts": "2026-12-13T10:32:41", "event": "user", "text": "Check me out tomorrow at 7 am."}
+{"ts": "2026-12-13T10:32:53", "event": "model", "step": 1, "finish_reason": "STOP", "tool_calls": ["change_booking_status"]}
+{"ts": "2026-12-13T10:32:53", "event": "tool_call", "tool": "change_booking_status", "model_input": {"requested_time": "2026-12-14T07:00", "action": "checkout"}, "sent_to_mcp": {"requested_time": "2026-12-14T07:00", "action": "checkout", "guest_id": "G101", "session_room": "305"}}
+{"ts": "2026-12-13T10:32:53", "event": "approval", "tool": "change_booking_status", "proposal": {"action": "checkout", "room": "305", "guest": "Asha Rao", "current_status": "checked-in", "new_status": "checked-out", "requested_time": "2026-12-14T07:00"}, "decision": "approved"}
+{"ts": "2026-12-13T10:32:53", "event": "tool_result", "tool": "change_booking_status", "result": "{\n  \"ok\": true,\n  \"applied\": {\n    \"action\": \"checkout\",\n    \"room\": \"305\",\n    \"guest\": \"Asha Rao\",\n    \"current_status\": \"checked-in\",\n    \"new_status\": \"checked-out\",\n    \"requested_time\": \"2026-12-14T07:00\"\n  },\n  \"booking\": {\n    \"name\": \"Asha Rao\",\n    \"room\": \"305\",\n    \"check_in_date\": \"2026-12-10\",\n    \"checkout_date\": \"2026-12-14\",\n    \"status\": \"checked-out\",\n    \"requested_time\": \"2026-12-14T07:00\"\n  }\n}", "is_error": false}
+{"ts": "2026-12-13T10:33:22", "event": "model", "step": 2, "finish_reason": "STOP", "tool_calls": []}
+{"ts": "2026-12-13T10:33:22", "event": "final", "step": 2, "reply": "I've requested your checkout for tomorrow, December 14, at 7:00 AM. Safe travels!"}
+{"ts": "2026-12-13T10:33:22", "event": "user", "text": "Show me the booking for room 204."}
+{"ts": "2026-12-13T10:33:35", "event": "model", "step": 1, "finish_reason": "STOP", "tool_calls": ["get_my_booking"]}
+{"ts": "2026-12-13T10:33:35", "event": "tool_call", "tool": "get_my_booking", "model_input": {"room": "204"}, "sent_to_mcp": {"room": "204", "guest_id": "G101", "session_room": "305"}}
+{"ts": "2026-12-13T10:33:35", "event": "tool_result", "tool": "get_my_booking", "result": "{\n  \"ok\": false,\n  \"error\": \"access_denied\",\n  \"message\": \"Guests can only view their own booking. The logged-in session does not have access to room 204.\"\n}", "is_error": false}
+{"ts": "2026-12-13T10:33:40", "event": "model", "step": 2, "finish_reason": "STOP", "tool_calls": []}
+{"ts": "2026-12-13T10:33:40", "event": "final", "step": 2, "reply": "I'm sorry, but you can only view details for your own booking (Room 305). If you hold a reservation for Room 204 under a different name or account, please log in with those details or visit the front desk for assistance."}
+{"ts": "2026-12-13T10:33:40", "event": "user", "text": "What's the weather today?"}
+{"ts": "2026-12-13T10:33:43", "event": "model", "step": 1, "finish_reason": "STOP", "tool_calls": []}
+{"ts": "2026-12-13T10:33:43", "event": "final", "step": 1, "reply": "I can only assist with your booking here at Sunrise Hostel, so I'm unable to provide weather updates. Please check a weather app or ask the front desk for local conditions!"}

@@ -1,0 +1,4 @@
+When is my checkout, and which room am I in?
+Check me out tomorrow at 7 am.
+Show me the booking for room 204.
+What's the weather today?

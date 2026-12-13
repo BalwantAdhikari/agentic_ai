@@ -1,0 +1,25 @@
+# Sunrise Hostel concierge agent configuration
+
+# Gemini model (free tier via Google AI Studio). "gemini-flash-latest" always
+# points at the current Flash model; pin a specific version for stable demos.
+model: gemini-flash-latest
+
+# Maximum tool-calling iterations per guest request. When reached, the loop
+# stops and the guest gets a clear message instead of an endless loop.
+max_steps: 5
+
+# Tools listed here pause for explicit human approval in the client BEFORE the
+# call is forwarded to the MCP server. This is enforced in code, not by the prompt.
+approval_required:
+  - change_booking_status
+
+# Fields the app injects from the logged-in session. They are stripped from the
+# tool schemas the model sees and overwritten on every call, so neither the
+# model nor the guest can supply them.
+context_fields:
+  - guest_id
+  - session_room
+
+# Date the app treats as "today" (mock data is fixed in time). Set to null to
+# use the real system date.
+today: "2026-12-13"
